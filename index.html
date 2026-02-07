@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+--primary: #ff4d6d;
+--secondary: #c9184a;
+--dark: #590d22;
+--light: #fff0f3;
+--glass: rgba(255, 255, 255, 0.15);
+--glass-border: rgba(255, 255, 255, 0.3);
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+body {
+font-family: 'Poppins', sans-serif;
+overflow: hidden;
+height: 100vh;
+width: 100vw;
+color: white;
+background: linear-gradient(-45deg, #590d22, #800f2f, #a4133c, #ff4d6d);
+background-size: 400% 400%;
+animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+.falling-rose {
+position: absolute;
+top: -10%;
+font-size: 1.5rem;
+animation: fall linear forwards;
+opacity: 0.7;
+}
+
+@keyframes fall {
+to { transform: translateY(110vh) rotate(360deg); }
+}
+
+.music-btn {
+position: fixed;
+top: 20px;
+right: 20px;
+background: var(--glass);
+backdrop-filter: blur(10px);
+border: 1px solid var(--glass-border);
+border-radius: 50%;
+width: 50px;
+height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.container {
+position: relative;
+height: 100%;
+width: 100%;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+.step {
+position: absolute;
+width: 90%;
+max-width: 400px;
+background: var(--glass);
+backdrop-filter: blur(12px);
+border: 1px solid var(--glass-border);
+border-radius: 24px;
+padding: 40px 20px;
+text-align: center;
+box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+opacity: 0;
+transform: scale(0.9) translateY(20px);
+transition: all 0.6s;
+pointer-events: none;
+display: none;
+}
+
+.step.active {
+opacity: 1;
+transform: scale(1);
+pointer-events: all;
+display: block;
+}
+
+.photo-frame {
+position: relative;
+width: 100%;
+height: 300px;
+border-radius: 16px;
+overflow: hidden;
+margin-bottom: 20px;
+border: 4px solid rgba(255,255,255,0.6);
+}
+
+.photo-frame img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+
+/* ---- TWO PHOTO TOGGLE ---- */
+.main-photo {
+width: 100%;
+height: 100%;
+}
+
+.hidden {
+display: none;
+}
+
+.next-btn {
+position: absolute;
+right: -25px;
+top: 50%;
+transform: translateY(-50%);
+font-size: 28px;
+cursor: pointer;
+background: white;
+color: black;
+border-radius: 50%;
+padding: 5px 10px;
+box-shadow: 0 0 10px rgba(0,0,0,.2);
+}
+/* --------------------------- */
+
+.btn {
+background: linear-gradient(45deg, var(--secondary), var(--primary));
+color: white;
+border: none;
+padding: 12px 30px;
+border-radius: 50px;
+font-size: 1.1rem;
+cursor: pointer;
+}
+
+.big-rose {
+font-size: 6rem;
+margin-bottom: 20px;
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+0%,100% { transform: translateY(0); }
+50% { transform: translateY(-15px); }
+}
+
+.confetti {
+position: absolute;
+width: 10px;
+height: 10px;
+background-color: #fff;
+top: -10px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="https://files.catbox.moe/h5rulm.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-btn" onclick="toggleMusic()">🎵</div>
+
+<div class="container">
+
+<!-- STEP 0 -->
+<div class="step active" id="step0">
+<div class="big-rose">🌹</div>
+<h1>Hey Anisha</h1>
+<p>I have a little surprise for you today... 💓✨</p>
+<button class="btn" onclick="nextStep(2)">Click to Start</button>
+</div>
+
+<!-- STEP 2 (YOUR PHOTO STEP WITH TWO IMAGES) -->
+<div class="step" id="step2">
+  <div class="photo-frame">
+
+    <img id="photo1"
+      src="https://i.postimg.cc/SRm5Lgqf/IMG-20260207-193034-742.jpg"
+      class="main-photo">
+
+    <img id="photo2"
+      src="https://i.postimg.cc/pTCkvRbD/IMG-20260207-193423-575.jpg"
+      class="main-photo hidden">
+
+    <span class="next-btn" onclick="changePhoto()"> &gt; </span>
+
+  </div>
+
+  <h1>Every Moment...</h1>
+  <p>Spending time with you feels like a beautiful dream I never want to wake up from.</p>
+
+  <button class="btn" onclick="nextStep(3)">Continue 🌹</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="step3">
+<h1>A Rose For You</h1>
+<div class="big-rose" onclick="createConfetti()">🌹</div>
+<p>Roses are red, violets are blue,<br>I am so lucky to have you.</p>
+<button class="btn" onclick="nextStep(4)">Accept Rose 🤲</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="step" id="step4">
+<h1>My Heart</h1>
+<p id="type-text-2"></p>
+<button class="btn" onclick="nextStep(5)">One Last Thing ✨</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="step" id="step5">
+<div class="photo-frame">
+<img src="https://images.unsplash.com/photo-1494972308805-463bc619d34e?q=80&w=1000&auto=format&fit=crop">
+</div>
+<h1>Happy Rose Day!</h1>
+<p>May your life be as beautiful as a blooming rose. I love you! 💖</p>
+<button class="btn" onclick="restart()">Replay 💖</button>
+</div>
+
+</div>
+
+<script>
+let currentStep = 0;
+const music = document.getElementById("bgMusic");
+
+function nextStep(step) {
+document.getElementById(`step${currentStep}`).classList.remove("active");
+
+setTimeout(() => {
+currentStep = step;
+document.getElementById(`step${step}`).classList.add("active");
+music.play();
+createConfetti();
+}, 500);
+}
+
+function restart(){
+document.getElementById(`step${currentStep}`).classList.remove("active");
+currentStep = 0;
+setTimeout(()=> document.getElementById("step0").classList.add("active"), 500);
+}
+
+function toggleMusic(){
+if(music.paused) music.play();
+else music.pause();
+}
+
+/* ---- PHOTO TOGGLE FUNCTION ---- */
+let showingFirst = true;
+
+function changePhoto() {
+const p1 = document.getElementById("photo1");
+const p2 = document.getElementById("photo2");
+
+if (showingFirst) {
+p1.classList.add("hidden");
+p2.classList.remove("hidden");
+} else {
+p1.classList.remove("hidden");
+p2.classList.add("hidden");
+}
+
+showingFirst = !showingFirst;
+}
+/* ------------------------------- */
+
+function createConfetti(){
+for(let i=0;i<30;i++){
+const c = document.createElement("div");
+c.className="confetti";
+c.style.left = Math.random()*100 + "vw";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),1500);
+}
+}
+
+setInterval(()=>{
+const r = document.createElement("div");
+r.innerText="🌹";
+r.className="falling-rose";
+r.style.left = Math.random()*100 + "vw";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
